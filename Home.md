@@ -1,6 +1,6 @@
-# SDC-Docker
+## SDC-Docker
 
-## Switching TLS on/off in sdc-docker 
+### Switching TLS on/off in sdc-docker 
 
 Use `sapiadm` to update the docker service metadata like following:
 ```
@@ -16,7 +16,7 @@ if TLS is disabled.
 
 Do not forget to check any alias you may have setup in your current shell for docker with `alias | grep docker`, and make sure the `--tls` option is passed or not depending on the desired setup.
 
-## Sniffing HTTP traffic on the wire
+### Sniffing HTTP traffic on the wire
 
 There are many ways to inspect HTTP requests/responses between the docker client and the docker server, but the method that I find easiest to work with is:
 1. Disable SSL for the docker service as mentioned above.
