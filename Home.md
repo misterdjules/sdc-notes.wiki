@@ -19,7 +19,9 @@ Do not forget to check any alias you may have setup in your current shell for do
 ### Sniffing HTTP traffic on the wire
 
 There are many ways to inspect HTTP requests/responses between the docker client and the docker server, but the method that I find easiest to work with is:
+
 1. Disable SSL for the docker service as mentioned above.
+
 2. Use ` sudo /Applications/VMware\ Fusion.app/Contents/Library/vmnet-sniffer -w ~/capture.pcap vmnet8`, then open `~/capture.pcap` output with WireShark.
 
 ## Troubleshooting
