@@ -24,6 +24,12 @@ There are many ways to inspect HTTP requests/responses between the docker client
 
 2. Use ` sudo /Applications/VMware\ Fusion.app/Contents/Library/vmnet-sniffer -w ~/capture.pcap vmnet8`, then open `~/capture.pcap` output with WireShark.
 
+## Useful commands
+
+### Listing servers from the headnode
+
+`sdc-server list`
+
 ## Troubleshooting
 
 ### Global zone
