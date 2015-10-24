@@ -1,3 +1,9 @@
+## COAL installation & setup
+
+### Post setup
+
+Run `~/dev/sdc/coal-post-setup.sh`
+
 ## SDC-Docker
 
 ### Switching TLS on/off in sdc-docker 
