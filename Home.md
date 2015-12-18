@@ -38,6 +38,10 @@ There are many ways to inspect HTTP requests/responses between the docker client
 
 ## Troubleshooting
 
+### General healthcheck
+
+`sdc-healthcheck`
+
 ### Global zone
 
 In the global zone: `sdc-healthcheck` will show the state of each service.
@@ -46,3 +50,11 @@ In the global zone: `sdc-healthcheck` will show the state of each service.
 ### Docker zone
 
 `sdc-dockeradm` will display a list of available commands. For instance `sdc-dockeradm tail` tails the logs of the docker service.
+
+## Updates
+
+`sdcadm up $zonename`, e.g `sdcadm up vmapi`
+
+### Building your own image for a given zone
+
+Build with Jenkins (choose the appropriate job from [the sdc view](https://jenkins.joyent.us/view/sdc/)) from a branch, then lookup the new image's uuid with `sdcadm avail -C experimental`, then reprovision a given zone with `echo '{"image_uuid": "<some-uuid>"}' | vmadm reprovision <vm-uuid>`.
