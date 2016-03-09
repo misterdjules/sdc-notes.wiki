@@ -51,6 +51,18 @@ In the global zone: `sdc-healthcheck` will show the state of each service.
 
 `sdc-dockeradm` will display a list of available commands. For instance `sdc-dockeradm tail` tails the logs of the docker service.
 
+### Finding out why a provision failed
+
+This will show DAPI's reasoning for the latest provision:
+```
+sdc-login cnapi
+grep -h snapshot `svcs -L cnapi` /var/log/sdc/upload/cnapi_* \
+   | bunyan -c this.snapshot -o bunyan --strict \
+   | tail -1 \
+   | json -ga snapshot \
+| while read snap; do echo "$snap" | base64 -d | gunzip - | json ; done
+```
+
 ## Updates
 
 `sdcadm up $zonename`, e.g `sdcadm up vmapi`
