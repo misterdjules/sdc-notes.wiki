@@ -4,6 +4,16 @@
 
 Run `~/dev/sdc/coal-post-setup.sh`
 
+### Add your SSH public key to the list of authorized keys for user `root` in the global zone
+
+In the global zone:
+```
+$ /usbkey/scripts/mount-usb.sh
+$ cd /mnt/usbkey/config.inc
+$ vi root.authorized_keys
+# Paste your SSH public key
+```
+
 ## SDC-Docker
 
 ### Switching TLS on/off in sdc-docker 
@@ -70,3 +80,13 @@ grep -h snapshot `svcs -L cnapi` /var/log/sdc/upload/cnapi_* \
 ### Building your own image for a given zone
 
 Build with Jenkins (choose the appropriate job from [the sdc view](https://jenkins.joyent.us/view/sdc/)) from a branch, then lookup the new image's uuid with `sdcadm avail -C experimental`, then reprovision a given zone with `echo '{"image_uuid": "<some-uuid>"}' | vmadm reprovision <vm-uuid>`.
+
+## When something goes wrong
+
+### How to retrieve the maintenance password?
+
+```
+$ cd sdc-headnode
+$ tar xfvz cache/platform-master*.tgz platform-date/root.password
+$ cat root.password
+```
