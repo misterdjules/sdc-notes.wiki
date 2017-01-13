@@ -56,7 +56,8 @@ First, setup that bash-specific function (it won't work in e.g zsh):
 function cloudapi() {                                              
   local now=`date -u "+%a, %d %h %Y %H:%M:%S GMT"`;
   local signature=`echo ${now} | tr -d '\n' | openssl dgst -sha256 -sign ~/.ssh/id_rsa | openssl enc -e -a | tr -d '\n'`;
-  local url=shift()
+  local url=$1
+  shift
   echo "url: $url"
   echo "rest: $@"
   curl -sk -i -H "Accept: application/json" -H "accept-version: ~8" -H "Date: ${now}" -H "Authorization: Signature keyId=\"/$SDC_ACCOUNT/keys/${SDC_KEY_ID}\",algorithm=\"rsa-sha256\" ${signature}" --url $SDC_URL$url $@;
