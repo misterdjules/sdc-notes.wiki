@@ -54,6 +54,12 @@ First, setup that bash-specific function (it won't work in e.g zsh):
 
 ```
 function cloudapi() {                                              
+  if [[ -n "$TRACE" ]]; then
+    export PS4='[\D{%FT%TZ}] ${BASH_SOURCE}:${LINENO}: '\
+        '${FUNCNAME[0]:+${FUNCNAME[0]}(): }'
+    set -o xtrace
+  fi
+
   local now=`date -u "+%a, %d %h %Y %H:%M:%S GMT"`;
   local signature=`echo ${now} | tr -d '\n' | openssl dgst -sha256 -sign ~/.ssh/id_rsa | openssl enc -e -a | tr -d '\n'`;
 
