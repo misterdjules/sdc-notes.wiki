@@ -70,6 +70,14 @@ then run e.g:
 cloudapi /my/machines
 ```
 
+### Clearing tickets in CNAPI
+
+Sometimes, workflow tasks can be stuck waiting on tickets that have been acquired, but won't be released before they expire. In this case, it can be useful to delete all tickets:
+
+```
+sdc-cnapi /servers/$(sysinfo | json UUID)/tickets?force=true -X DELETE
+
+```
 ## Troubleshooting
 
 ### General healthcheck
