@@ -97,12 +97,7 @@ In the global zone: `sdc-healthcheck` will show the state of each service.
 
 This will show DAPI's reasoning for the latest provision:
 ```
-sdc-login cnapi
-grep -h snapshot `svcs -L cnapi` /var/log/sdc/upload/cnapi_* \
-   | bunyan -c this.snapshot -o bunyan --strict \
-   | tail -1 \
-   | json -ga snapshot \
-| while read snap; do echo "$snap" | base64 -d | gunzip - | json ; done
+/opt/smartdc/cnapi/bin/alloc-reasons.sh -l
 ```
 
 ## Updates
