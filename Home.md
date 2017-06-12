@@ -117,3 +117,11 @@ $ cd sdc-headnode
 $ tar xfvz cache/platform-master*.tgz platform-date/root.password
 $ cat root.password
 ```
+
+## Using thoth
+
+Make sure _both_ `MANTA_USER` _and_ `THOTH_USER` environment variables are set. MANTA_USER needs to be set to your actual manta user (e.g `jgilli`), and `TOTH_USER` _must be_ `thoth`.
+
+Make sure to use the latest versions of manta and manta-thoth too, as many known issues have been fixed over time.
+
+Be careful when installing manta-thoth to `npm install manta-thoth`, not `npm install toth`. `toth` is a different thing in `npm`, and not what you want.
