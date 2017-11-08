@@ -80,6 +80,13 @@ sdc-cnapi /servers/$(sysinfo | json UUID)/tickets?force=true -X DELETE
 ```
 ## Troubleshooting
 
+### Accessing CNs serial console
+
+```
+$ ipmitool -I lanplus -U $username -P $password -H $BMC_IP -C 3 sol activate 
+$ ipmitool -I lanplus -U $username -P $password -H $BMC_IP -C 3 power {status,on,off,cycle,reset}
+```
+
 ### General healthcheck
 
 `sdc-healthcheck`
